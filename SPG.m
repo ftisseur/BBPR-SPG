@@ -28,7 +28,11 @@ eta = 2;
 dhat = zeros(k,1);
 ss = zeros(k,1);
 %% extra for line search
-M_ls = 5; %10;
+if isempty(opts.M0)
+   M_ls = 10; %default
+else
+   M_ls = opts.M0;
+end
 sigma = 1.0e-4;
 ratiorho = 0.5;
 res = zeros(1,iter_max);

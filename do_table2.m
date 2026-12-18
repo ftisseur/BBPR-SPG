@@ -7,6 +7,7 @@
 opts.tolres = 1e-8;
 opts.tolnu = 1e-5;
 opts.f = true;
+opts.M0 = 5;
 
 fprintf('Problem    n  k   s   nu_0  Alg. #iter   #ls  #eig   f(nu_*) \n');
 fprintf('------------------------------------------------------------\n');
@@ -210,7 +211,6 @@ for  pb = (1:9)
   II = eye(2*n);
   G = [II(:,1:opts.s) II(:,n+1:n+opts.s)];
   opts.G = G./sqrt(2*opts.s);
-  opts.f = true;
   clear info_BBPR
   clear info_SPG
 
