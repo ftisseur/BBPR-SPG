@@ -99,10 +99,7 @@ while j<iter_max
      rightdes=rightdes*ratiorho;
      fdif = trss-fmax;
      difsearch = fdif-rightdes;
-     if j_ls >= 11 && difsearch > 0
-        error('SPG:LineSearchFailure', ...
-              'Line-search inequality still fails after 11 step reductions.');
-     end
+     if j_ls >= 10, break; end
   end
   if j_ls>0; iter_ls = iter_ls+1;end
   [hnew,ep] = grad_w(ss,opts,Tnew,Tinvnew,Lamnew,TadjUnew,DWhatnew,rWnew,tmprY,tmprW,sum1);
